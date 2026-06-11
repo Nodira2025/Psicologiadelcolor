@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen Oficial - Psicología del Color - Instituto NOA</title>
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Fuente -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #ff6600; /* Naranja NOA */
+            --primary-dark: #d35400;
+            --secondary-color: #1a1a1a; /* Negro NOA */
+            --accent-color: #27ae60; /* Verde para aciertos */
+            --bg-color: #f4f4f4; /* Gris claro de fondo */
+            --text-color: #333333;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            /* SEGURIDAD: NO SELECCIONAR TEXTO */
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, var(--secondary-color), #2d2d2d);
+            color: white;
+            padding: 15px 20px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        
+        /* LOGO ESTILOS */
+        .logo-area { 
+            font-weight: 900; 
+            font-size: 1.1rem; 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+            text-transform: uppercase; 
+        }
+        
+        .logo-img {
+            height: 45px;
+            width: auto;
+            background: white;
+            padding: 4px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .timer-badge {
+            background: white; color: var(--primary-color);
+            padding: 5px 15px; border-radius: 20px;
+            font-weight: bold; font-size: 1.2rem;
+            display: flex; align-items: center; gap: 5px;
+            border: 2px solid #fff;
+        }
+
+        .btn-finish-early {
+            background: #c0392b; color: white; border: none;
+            padding: 8px 12px; border-radius: 5px; font-size: 0.8rem;
+            cursor: pointer; margin-left: 10px;
+        }
+
+        .progress-container { background-color: #eee; height: 8px; width: 100%; }
+        .progress-bar { background-color: var(--primary-color); height: 100%; width: 0%; transition: width 0.3s ease; }
+
+        /* SCREENS */
+        .screen {
+            padding: 25px; flex: 1; display: none;
+            flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; animation: fadeIn 0.4s;
+        }
+        .screen.active { display: flex; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .intro-icon { font-size: 5rem; color: var(--primary-color); margin-bottom: 20px; }
+        
+        .btn {
+            background-color: var(--primary-color); color: white; border: none;
+            padding: 15px 40px; border-radius: 50px; font-size: 1.1rem;
+            font-weight: bold; cursor: pointer; transition: transform 0.2s;
+            margin-top: 20px; text-decoration: none; display: inline-block;
+            box-shadow: 0 4px 0 var(--primary-dark);
+        }
+        .btn:hover { transform: translateY(-2px); background: var(--primary-dark); }
+        .btn:active { transform: translateY(2px); box-shadow: none; }
+        .btn-whatsapp { background-color: #25D366; box-shadow: 0 4px 0 #1e994a; width: 100%; margin-top: 15px; }
+
+        /* GAME AREA */
+        .stats-bar { display: flex; justify-content: space-between; width: 100%; margin-bottom: 15px; font-weight: bold; color: #7f8c8d; }
+        
+        .lifelines-container { display: flex; justify-content: center; gap: 15px; margin-bottom: 20px; }
+        .lifeline-btn {
+            background: white; border: 2px solid var(--primary-color); color: var(--primary-dark);
+            width: 55px; height: 55px; border-radius: 50%;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            cursor: pointer; position: relative; font-size: 0.7rem; font-weight: bold;
+        }
+        .lifeline-btn:disabled { border-color: #ccc; color: #ccc; opacity: 0.5; cursor: not-allowed; }
+        .badge-count { position: absolute; top: -5px; right: -5px; background: var(--secondary-color); color: white; width: 20px; height: 20px; border-radius: 50%; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; }
+
+        .question-image {
+            width: 100%; height: 140px; border-radius: 10px; margin-bottom: 15px;
+            background-color: #fff8f5; display: flex; align-items: center; justify-content: center;
+            font-size: 4rem; color: #ffd1b3; border: 2px dashed var(--primary-color);
+        }
+        .question-text { font-size: 1.2rem; font-weight: 700; margin-bottom: 20px; color: #444; min-height: 50px; }
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+        @media (max-width: 600px) { .options-grid { grid-template-columns: 1fr; } }
+
+        .option-btn {
+            background: white; border: 2px solid #ddd; padding: 12px; border-radius: 8px;
+            cursor: pointer; font-size: 1rem; text-align: left; position: relative; color: #555; font-weight: 500;
+        }
+        .option-btn:hover:not(:disabled) { border-color: var(--primary-color); background: #fff8f5; }
+        .option-btn.correct { background: var(--accent-color); color: white; border-color: var(--accent-color); }
+        .option-btn.incorrect { background: var(--secondary-color); color: white; border-color: var(--secondary-color); }
+        .option-btn.hidden { opacity: 0; pointer-events: none; }
+
+        /* OVERLAYS */
+        .overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.92); display: none; flex-direction: column;
+            align-items: center; justify-content: center; z-index: 900; padding: 20px;
+            color: white; text-align: center; backdrop-filter: blur(5px);
+        }
+
+        /* MOTIVATION CARD */
+        .motivation-card {
+            background: white; color: #333; border-radius: 15px; max-width: 400px;
+            overflow: hidden; box-shadow: 0 10px 30px rgba(255,255,255,0.2); animation: popIn 0.5s;
+        }
+        @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .motivation-img { width: 100%; height: 200px; object-fit: cover; }
+        .motivation-content { padding: 20px; }
+        .motivation-quote { font-style: italic; font-size: 1.1rem; margin-bottom: 10px; color: var(--primary-dark); font-weight: bold; }
+
+        /* RESULT FORM */
+        .student-form { width: 100%; background: #f8f9fa; padding: 15px; border-radius: 10px; margin: 15px 0; text-align: left; border: 1px solid #ddd; }
+        .form-input { width: 100%; padding: 8px; margin-top: 5px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 5px; }
+        .review-list { width: 100%; text-align: left; max-height: 150px; overflow-y: auto; margin-top: 15px; border: 1px solid #ddd; padding: 10px; background: #fff; font-size: 0.8rem; }
+        .alert-box { background: #ffebee; color: #c62828; padding: 10px; border-radius: 5px; margin-bottom: 15px; font-size: 0.9rem; border: 1px solid #ef9a9a; }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+<div class="container">
+    <header>
+        <div class="logo-area">
+            <img src="logo-noa.png" alt="Logo NOA" class="logo-img" onerror="this.style.display='none'">
+            INSTITUTO NOA
+        </div>
+        <div style="display:flex; align-items:center;">
+            <div class="timer-badge" id="timerBadge" style="display:none;">
+                <i class="fas fa-stopwatch"></i> <span id="timer">20</span>
+            </div>
+            <button class="btn-finish-early" id="finishBtn" onclick="confirmFinish()" style="display:none;">
+                <i class="fas fa-flag"></i> Fin
+            </button>
+        </div>
+    </header>
+    <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+
+    <!-- PANTALLA INICIO -->
+    <div id="startScreen" class="screen active">
+        <div class="intro-icon"><i class="fas fa-palette"></i></div>
+        <h1 style="color:var(--primary-dark)">Evaluación: Psicología del Color</h1>
+        
+        <div style="background: white; padding: 15px; border-radius: 10px; margin: 20px 0; text-align: left; width: 100%; border-left: 5px solid var(--primary-color);">
+            <p><strong><i class="fas fa-info-circle"></i> DETALLES DE LA EVALUACIÓN:</strong></p>
+            <p style="font-size:0.9rem; margin-top:5px;">Esta evaluación contiene preguntas basadas en los conceptos de psicología cromática, evocación de emociones y percepción óptica del color.</p>
+        </div>
+        
+        <ul style="font-size: 0.9rem; color: #666; margin-bottom: 10px; list-style: none;">
+            <li><i class="fas fa-check"></i> 15 Preguntas de opción múltiple.</li>
+            <li><i class="fas fa-clock"></i> 20 segundos individuales por pregunta.</li>
+            <li><i class="fas fa-lock"></i> Un solo intento permitido.</li>
+        </ul>
+
+        <button class="btn" onclick="startExam()">COMENZAR EXAMEN</button>
+    </div>
+
+    <!-- PANTALLA JUEGO -->
+    <div id="gameScreen" class="screen">
+        <div class="stats-bar">
+            <span id="qCount">1/15</span>
+            <span id="sCount">Aciertos: 0</span>
+        </div>
+        <div class="lifelines-container">
+            <button class="lifeline-btn" id="btnFifty" onclick="useFifty()"><div class="badge-count" id="c50">3</div><i class="fas fa-adjust"></i> 50:50</button>
+            <button class="lifeline-btn" id="btnTime" onclick="useTime()"><div class="badge-count" id="cTime">4</div><i class="fas fa-clock"></i> +15s</button>
+            <button class="lifeline-btn" id="btnSkip" onclick="useSkip()"><div class="badge-count" id="cSkip">1</div><i class="fas fa-gift"></i> Skip</button>
+        </div>
+        <div class="question-image" id="qImage"></div>
+        <div class="question-text" id="qText"></div>
+        <div class="options-grid" id="optContainer"></div>
+    </div>
+
+    <!-- OVERLAYS -->
+    <div id="feedbackOverlay" class="overlay">
+        <div id="fbIcon" style="font-size: 4rem; margin-bottom: 15px;"></div>
+        <h2 id="fbTitle" style="margin-bottom: 10px;"></h2>
+        <p id="fbText" style="margin-bottom: 25px; font-size: 1.1rem; line-height: 1.4;"></p>
+        <button class="btn" id="nextBtn" style="background:white; color:var(--secondary-color); box-shadow:none;">CONTINUAR <i class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <div id="motivationOverlay" class="overlay" style="background: rgba(0,0,0,0.85);">
+        <div class="motivation-card">
+            <img src="" id="motImg" class="motivation-img" alt="Motivación">
+            <div class="motivation-content">
+                <div class="motivation-quote" id="motQuote"></div>
+                <p style="font-size: 0.9rem; color: #666;">¡Vamos! Estás haciendo un gran trabajo.</p>
+                <button class="btn" onclick="closeMotivation()" style="padding: 10px 30px; margin-top: 15px; font-size: 0.9rem;">CONTINUAR</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESULTADOS -->
+    <div id="resultScreen" class="screen">
+        <h2 style="color: #666;">Evaluación Finalizada</h2>
+        <div class="alert-box" id="cheatAlert" style="display:none;">
+            <i class="fas fa-user-lock"></i> Intento de reingreso bloqueado. Resultado anterior:
+        </div>
+        <div id="rankBadge" style="background:gray; color:white; padding:5px 15px; border-radius:15px; font-weight:bold; margin:10px 0;">NIVEL</div>
+        <div class="result-score" id="finalScore">0/15</div>
+        <p id="motivationalMsg">Mensaje</p>
+
+        <div class="student-form">
+            <h4 style="border-bottom:1px solid #ddd; padding-bottom:5px; margin-bottom:10px; color:var(--primary-dark);">
+                <i class="fas fa-paper-plane"></i> Registrar Calificación
+            </h4>
+            <label>Nombre Completo:</label><input type="text" id="inputName" class="form-input" placeholder="Tu nombre">
+            <label>ID / DNI:</label><input type="number" id="inputDNI" class="form-input" placeholder="Tu identificación">
+            <label>Curso / Comisión:</label><input type="text" id="inputCourse" class="form-input" placeholder="Ej: Diseño Gráfico I">
+            <div style="font-size: 0.8rem; color: #888; margin-top:5px;">Código de Registro: <span id="valCode" style="font-family:monospace; font-weight:bold;">---</span></div>
+        </div>
+
+        <a href="#" id="whatsappBtn" class="btn btn-whatsapp" onclick="return validateAndSend()">
+            <i class="fab fa-whatsapp"></i> ENVIAR AL WHATSAPP (+54 381 649 0060)
+        </a>
+        <div class="review-list" id="reviewList"></div>
+    </div>
+</div>
+
+<script>
+    const TIME_PER_QUESTION = 20;
+    const PASS_SCORE = 9; // 60% de aprobación para 15 preguntas
+    const TOTAL_QUESTIONS = 15;
+    
+    // 15 Preguntas Técnicas sobre la Psicología del Color basadas en el video
+    const db = [
+        { q: "¿Qué es la psicología del color según el video?", o: ["Una ciencia exacta que dictamina qué color comprar obligatoriamente", "Una disciplina que estudia los efectos de los colores sobre nosotros y cómo influyen en nuestras decisiones", "Un método óptico para corregir el daltonismo", "Una técnica de programación para estructurar logotipos"], a: 1, e: "La psicología del color estudia de qué manera los colores influyen en nuestras decisiones a nivel emocional o mental.", i: "fa-palette" },
+        { q: "¿De qué depende principalmente la percepción o connotación subjetiva de un color?", o: ["Únicamente del nivel de brillo de la pantalla del usuario", "De cuestiones culturales, de la experiencia personal o del uso tradicional", "Exclusivamente de la marca del dispositivo que utilicemos", "De las directrices de diseño de las redes sociales"], a: 1, e: "La evocación de significados puede variar significativamente de acuerdo con la cultura, las experiencias individuales o la tradición.", i: "fa-globe" },
+        { q: "Mientras que en Europa el color Blanco puede evocar paz, ¿qué representa tradicionalmente en algunas culturas de Asia y África?", o: ["Riqueza y abundancia", "La muerte", "Inteligencia y realeza", "Juventud y rebeldía"], a: 1, e: "La percepción cambia con la geografía; en culturas orientales y africanas el blanco se asocia directamente al luto.", i: "fa-monument" },
+        { q: "¿Qué representaba tradicionalmente el color Negro en el antiguo Egipto?", o: ["Destrucción, luto y maldad absoluta", "Fertilidad y crecimiento", "Neutralidad y elegancia moderna", "Sabiduría divina y luz solar"], a: 1, e: "En el antiguo Egipto, el color negro simbolizaba la fertilidad y la regeneración gracias al limo fértil del río Nilo.", i: "fa-ankh" },
+        { q: "En la señalética de tráfico tradicional, ¿qué significados inequívocos evocan el Rojo y el Verde?", o: ["El Rojo evoca lujo; el Verde evoca economía", "El Rojo evoca alerta o peligro; el Verde evoca vía libre, paz o seguridad", "El Rojo evoca diversión; el Verde evoca nostalgia", "El Rojo evoca formalidad; el Verde evoca misterio"], a: 1, e: "La señalética tradicional asocia el rojo al peligro/parada y el verde al paso libre/seguridad.", i: "fa-traffic-light" },
+        { q: "¿Por qué los quirófanos y uniformes médicos suelen ser de color Verde?", o: ["Porque es el color más económico del mercado textil", "Por ser complementario al rojo (hace menos visibles las manchas de sangre), transmitir paz y ayudar a la concentración", "Porque produce un efecto de expansión óptica que agranda el espacio", "Porque representa la juventud y la abundancia de la vida"], a: 1, e: "El verde ayuda ópticamente a contrarrestar el rojo de la sangre, disminuye el nerviosismo de los pacientes y ayuda a la concentración del cirujano.", i: "fa-user-md" },
+        { q: "¿Qué efecto óptico producen los colores cálidos (rojo, naranja, amarillo) en nuestro ojo?", o: ["Un efecto de contracción (hace que los elementos parezcan más pequeños)", "Un efecto de expansión (da la impresión de que el elemento tiene un tamaño mayor)", "Una distorsión en la tipografía de los logotipos", "Ningún efecto óptico, solo influyen en el estado de ánimo"], a: 1, e: "Los tonos cálidos se expanden ópticamente en nuestro ojo, lo que produce la sensación de tener un mayor tamaño sobre la superficie.", i: "fa-expand" },
+        { q: "En la cultura occidental, ¿qué conceptos positivos se asocian comúnmente al color Blanco?", o: ["Realeza, lujo y nostalgia", "Inocencia, pureza, limpieza y virtud", "Envidia, ira y traición", "Sobriedad, misterio y peligro"], a: 1, e: "El blanco se asocia tradicionalmente en Occidente con valores limpios como la inocencia y la virtud.", i: "fa-certificate" },
+        { q: "¿Por qué el color Amarillo se considera uno de los colores más ambiguos?", o: ["Porque cambia de tono según la iluminación de la habitación", "Porque representa alegría y energía, pero también puede evocar envidia, ira o traición", "Porque solo se puede usar combinado con el color negro", "Porque es invisible para las personas daltónicas"], a: 1, e: "El amarillo posee una dualidad muy marcada: se asocia al sol y al poder, pero también a la traición o la envidia.", i: "fa-adjust" },
+        { q: "¿Qué efecto puede producir la presencia excesiva del color Amarillo en un diseño o espacio?", o: ["Induce a un estado de relajación inmediata", "Puede llegar a irritar nuestro estado de humor", "Hace que los elementos se perciban más pequeños de lo que son", "Disminuye la concentración por completo"], a: 1, e: "Debido a que el ojo humano está acostumbrado a verlo en cantidades pequeñas, el amarillo en exceso resulta irritante.", i: "fa-angry" },
+        { q: "¿Qué sensaciones transmite el color Naranja (el favorito del creador del video)?", o: ["Seriedad, frialdad, calma y tradición", "Creatividad, vitalidad, entusiasmo, acción, juventud y optimismo", "Misterio, elegancia extrema, luto y sobriedad", "Dulzura infantil, timidez y pureza de la infancia"], a: 1, e: "El naranja es un color energético, atrevido e intenso que evoca juventud, vitalidad y creatividad.", i: "fa-fire" },
+        { q: "¿Por qué el color Azul es ampliamente utilizado por bancos, aseguradoras y empresas tecnológicas?", o: ["Porque transmite agresividad y urgencia de compra inmediata", "Porque se asocia con seriedad, limpieza, libertad y confianza", "Porque es el color complementario de la sangre", "Porque evoca elegancia, lujo y realeza de forma económica"], a: 1, e: "El azul transmite estabilidad, profesionalismo, libertad y confianza, cualidades ideales para instituciones corporativas.", i: "fa-shield-alt" },
+        { q: "Con respecto al color Rosa, ¿qué diferencia hay entre los tonos suaves y los tonos fuertes (como el fucsia)?", o: ["No hay diferencias, ambos representan misterio", "Los suaves evocan infancia, dulzura o inocencia; los fuertes se asocian con amor, pasión y romance", "Los suaves son corporativos; los fuertes son ilegibles", "Los suaves representan peligro; los fuertes paz"], a: 1, e: "Los tonos pálidos se asocian con la infancia e inocencia, mientras que los tonos intensos evocan pasión y energía romántica.", i: "fa-heart" },
+        { q: "¿Qué conceptos de marca se asocian estratégicamente con el color Morado o Púrpura?", o: ["Sencillez, origen ligado a la tierra y tradición", "Imaginación, espiritualidad, realeza, alta calidad, sofisticación y elegancia", "Alerta, peligro, excitación y virilidad", "Limpieza absoluta, virtud y vacío"], a: 1, e: "El color morado se ha ligado tradicionalmente a la realeza, la imaginación y la sofisticación elegante.", i: "fa-gem" },
+        { q: "¿Por qué se suele utilizar el color Negro en conjunto con el color Rojo en botones de llamada a la acción (CTA) en diseño web?", o: ["Porque cansan menos la vista al leer", "Porque el negro posee mucha fuerza y, junto al rojo, contribuye a captar fuertemente la atención", "Porque son los colores más económicos de cargar en servidores web", "Porque representan la tranquilidad del agua y del cielo"], a: 1, e: "Ambos colores poseen una gran fuerza y agresividad visual, ideales para guiar la atención del usuario hacia la acción.", i: "fa-mouse-pointer" }
+    ];
+
+    const motivations = [
+        { t: "La psicología del color es el arte de comunicar sin decir una sola palabra.", i: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=500&q=60" },
+        { t: "La percepción cromática varía con la cultura; lo que es luto en un lugar, es paz en otro.", i: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=500&q=60" },
+        { t: "El diseño estratégico no solo combina colores, evalúa sus significados.", i: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=500&q=60" },
+        { t: "El ojo humano se adapta, pero los contrastes guían las acciones.", i: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=500&q=60" },
+        { t: "Tu paleta de colores corporativos comunica tus valores y tu propósito.", i: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=500&q=60" }
+    ];
+
+    // Se seleccionan de forma aleatoria las 15 preguntas
+    let questions = db.sort(() => Math.random() - 0.5).slice(0, TOTAL_QUESTIONS);
+    
+    // VARIABLES
+    let currentIdx = 0;
+    let score = 0;
+    let userAns = [];
+    let timerInterval;
+    let timeLeft = TIME_PER_QUESTION;
+    let startTime;
+    let lifelines = { fifty: 3, time: 4, skip: 1 };
+    
+    // ELEMENTOS UI
+    const timerDisplay = document.getElementById('timer');
+    const startScreen = document.getElementById('startScreen');
+    const gameScreen = document.getElementById('gameScreen');
+    const resultScreen = document.getElementById('resultScreen');
+
+    // CHECK INICIAL (Bloqueo de reintento)
+    window.onload = function() {
+        if(localStorage.getItem('noa_psicologia_color_final')) {
+            const data = JSON.parse(localStorage.getItem('noa_psicologia_color_final'));
+            showResults(data.score, data.userAns, true);
+        }
+    };
+
+    function startExam() {
+        startScreen.classList.remove('active');
+        gameScreen.classList.add('active');
+        document.getElementById('timerBadge').style.display = 'flex';
+        document.getElementById('finishBtn').style.display = 'block';
+        startTime = new Date();
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        const q = questions[currentIdx];
+        document.getElementById('qCount').innerText = `${currentIdx + 1}/${TOTAL_QUESTIONS}`;
+        document.getElementById('sCount').innerText = `Aciertos: ${score}`;
+        document.getElementById('progressBar').style.width = `${(currentIdx/TOTAL_QUESTIONS)*100}%`;
+        
+        document.getElementById('qText').innerText = q.q;
+        document.getElementById('qImage').innerHTML = `<i class="fas ${q.i}"></i>`;
+        
+        const cont = document.getElementById('optContainer');
+        cont.innerHTML = '';
+        q.o.forEach((opt, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerText = opt;
+            btn.onclick = () => answer(i, btn);
+            cont.appendChild(btn);
+        });
+
+        updateLifelines();
+        resetTimer();
+    }
+
+    function resetTimer() {
+        clearInterval(timerInterval);
+        timeLeft = TIME_PER_QUESTION;
+        timerDisplay.innerText = timeLeft;
+        timerDisplay.parentElement.style.background = 'white';
+        timerDisplay.parentElement.style.color = 'var(--primary-dark)';
+
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            timerDisplay.innerText = timeLeft;
+            if(timeLeft <= 5) {
+                timerDisplay.parentElement.style.background = '#c0392b';
+                timerDisplay.parentElement.style.color = 'white';
+            }
+            if(timeLeft <= 0) {
+                clearInterval(timerInterval);
+                timeOver();
+            }
+        }, 1000);
+    }
+
+    function timeOver() {
+        const q = questions[currentIdx];
+        recordAnswer(q.q, "Tiempo Agotado", q.o[q.a], false);
+        feedback(false, "¡Tiempo Agotado!", q.e, "fa-hourglass-end");
+    }
+
+    function answer(idx, btn) {
+        clearInterval(timerInterval);
+        const q = questions[currentIdx];
+        const isCorrect = (idx === q.a);
+        
+        const btns = document.querySelectorAll('.option-btn');
+        btns.forEach(b => b.disabled = true);
+
+        if(isCorrect) { btn.classList.add('correct'); score++; }
+        else { btn.classList.add('incorrect'); btns[q.a].classList.add('correct'); }
+
+        recordAnswer(q.q, q.o[idx], q.o[q.a], isCorrect);
+        feedback(isCorrect, isCorrect ? "¡Correcto!" : "Incorrecto", q.e, isCorrect ? "fa-check" : "fa-times");
+    }
+
+    function recordAnswer(q, u, c, ok) { userAns.push({q, u, c, ok}); }
+
+    function feedback(ok, title, exp, icon) {
+        const overlay = document.getElementById('feedbackOverlay');
+        document.getElementById('fbTitle').innerText = title;
+        document.getElementById('fbTitle').style.color = ok ? '#2ecc71' : '#e74c3c';
+        document.getElementById('fbIcon').innerHTML = `<i class="fas ${icon}" style="color:${ok ? '#2ecc71' : '#e74c3c'}"></i>`;
+        document.getElementById('fbText').innerHTML = `<strong>Explicación:</strong> ${exp}`;
+        
+        overlay.style.display = 'flex';
+        document.getElementById('nextBtn').onclick = () => {
+            overlay.style.display = 'none';
+            checkMotivation();
+        };
+    }
+
+    function checkMotivation() {
+        // Mostrar motivación cada 5 preguntas
+        if (currentIdx > 0 && (currentIdx + 1) % 5 === 0 && currentIdx < (TOTAL_QUESTIONS - 1)) {
+            showMotivation();
+        } else {
+            nextQ();
+        }
+    }
+
+    function showMotivation() {
+        const overlay = document.getElementById('motivationOverlay');
+        const randomMot = motivations[Math.floor(Math.random() * motivations.length)];
+        document.getElementById('motImg').src = randomMot.i;
+        document.getElementById('motQuote').innerText = `"${randomMot.t}"`;
+        overlay.style.display = 'flex';
+    }
+
+    function closeMotivation() {
+        document.getElementById('motivationOverlay').style.display = 'none';
+        nextQ();
+    }
+
+    function nextQ() {
+        currentIdx++;
+        if(currentIdx < TOTAL_QUESTIONS) loadQuestion();
+        else finish();
+    }
+
+    // COMODINES
+    function updateLifelines() {
+        document.getElementById('c50').innerText = lifelines.fifty;
+        document.getElementById('cTime').innerText = lifelines.time;
+        document.getElementById('cSkip').innerText = lifelines.skip;
+        document.getElementById('btnFifty').disabled = lifelines.fifty <= 0;
+        document.getElementById('btnTime').disabled = lifelines.time <= 0;
+        document.getElementById('btnSkip').disabled = lifelines.skip <= 0;
+    }
+    function useFifty() {
+        if(lifelines.fifty <= 0) return;
+        const q = questions[currentIdx];
+        const btns = Array.from(document.querySelectorAll('.option-btn'));
+        let wrongs = btns.map((_, i) => i).filter(i => i !== q.a);
+        wrongs.sort(() => Math.random() - 0.5).slice(0, 2).forEach(i => btns[i].classList.add('hidden'));
+        lifelines.fifty--; updateLifelines();
+    }
+    function useTime() {
+        if(lifelines.time <= 0) return;
+        timeLeft += 15; timerDisplay.innerText = timeLeft;
+        timerDisplay.parentElement.style.background = '#27ae60';
+        lifelines.time--; updateLifelines();
+    }
+    function useSkip() {
+        if(lifelines.skip <= 0) return;
+        clearInterval(timerInterval);
+        const q = questions[currentIdx];
+        score++;
+        recordAnswer(q.q, "COMODÍN SKIP", q.o[q.a], true);
+        lifelines.skip--; updateLifelines();
+        feedback(true, "¡Pregunta Regalada!", "Usaste tu comodín.", "fa-gift");
+    }
+
+    function confirmFinish() {
+        if(confirm("¿Deseas finalizar la evaluación en este momento? Se guardará tu calificación actual.")) {
+            clearInterval(timerInterval);
+            finish();
+        }
+    }
+
+    function finish() {
+        const examData = { score: score, userAns: userAns, date: new Date().toISOString() };
+        localStorage.setItem('noa_psicologia_color_final', JSON.stringify(examData));
+        showResults(score, userAns, false);
+    }
+
+    function showResults(finalScore, answers, isRevisit) {
+        startScreen.classList.remove('active');
+        gameScreen.classList.remove('active');
+        resultScreen.classList.add('active');
+        document.getElementById('timerBadge').style.display = 'none';
+        document.getElementById('finishBtn').style.display = 'none';
+
+        if(isRevisit) {
+            document.getElementById('cheatAlert').style.display = 'block';
+            document.getElementById('whatsappBtn').innerText = "REENVIAR RESULTADO (Copia)";
+        }
+
+        document.getElementById('finalScore').innerText = `${finalScore}/${TOTAL_QUESTIONS}`;
+        const rankEl = document.getElementById('rankBadge');
+        
+        if(finalScore >= 13) { rankEl.innerText = "MASTER DE DISEÑO"; rankEl.style.background = "#27ae60"; }
+        else if(finalScore >= PASS_SCORE) { rankEl.innerText = "APROBADO"; rankEl.style.background = "var(--primary-dark)"; }
+        else { rankEl.innerText = "REPROBADO"; rankEl.style.background = "#c0392b"; }
+        
+        document.getElementById('motivationalMsg').innerText = finalScore >= PASS_SCORE ? "¡Excelente! Lograste comprender los fundamentos de la Psicología del Color en el Diseño." : "Te sugerimos revisar con más detalle los apartados del material de estudio.";
+
+        const code = `NOA-COLOR-${finalScore}-${Math.floor(Math.random()*9000)+1000}`;
+        document.getElementById('valCode').innerText = code;
+
+        const list = document.getElementById('reviewList');
+        list.innerHTML = '';
+        answers.forEach((a, i) => {
+            const div = document.createElement('div');
+            div.style.borderBottom = "1px solid #eee"; div.style.padding = "5px"; div.style.color = a.ok ? "green" : "red";
+            div.innerHTML = `<strong>${i+1}.</strong> ${a.ok ? '<i class="fas fa-check"></i>' : '<i class="fas fa-times"></i>'} ${a.q}`;
+            list.appendChild(div);
+        });
+    }
+
+    function validateAndSend() {
+        const name = document.getElementById('inputName').value.trim();
+        const dni = document.getElementById('inputDNI').value.trim();
+        const course = document.getElementById('inputCourse').value.trim();
+        const code = document.getElementById('valCode').innerText;
+
+        if(!name || !dni || !course) { alert("Por favor completa todos tus datos personales."); return false; }
+        
+        const endTime = new Date();
+        const duration = startTime ? Math.round((endTime - startTime)/1000/60) + " min" : "Recarga";
+        
+        // CONSTRUCCIÓN DE LA LISTA DE RESPUESTAS DETALLADAS PARA EL PROFESOR
+        let answersList = "";
+        userAns.forEach((a, i) => {
+            const status = a.ok ? "✅ (Correcto)" : "❌ (Incorrecto. Respondió: " + a.u + ")";
+            // Acortamos la pregunta si es demasiado larga para evitar problemas de longitud de URL de WhatsApp
+            const briefQ = a.q.length > 35 ? a.q.substring(0, 33) + "..." : a.q;
+            answersList += `%0A• ${i+1}. ${briefQ}: ${status}`;
+        });
+
+        const msg = `*EVALUACIÓN PSICOLOGÍA DEL COLOR - INSTITUTO NOA*%0A--------------------------%0A*Estudiante:* ${name}%0A*Identificación:* ${dni}%0A*Curso/Comisión:* ${course}%0A*Calificación:* ${score}/${TOTAL_QUESTIONS}%0A*Código:* ${code}%0A*Tiempo de resolución:* ${duration}%0A--------------------------%0A*LISTA DE RESPUESTAS DADAS:*${answersList}%0A--------------------------%0AEnvío certificado de examen oficial.`;
+        
+        window.open(`https://wa.me/543816490060?text=${msg}`, '_blank');
+    }
+</script>
+</body>
+</html>
